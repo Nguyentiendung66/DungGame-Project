@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH GAME CHALLENGE - LỚP 12</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [ ['$', '$'], ['\\(', '\\)'] ], // Bắt dấu đô la đơn
+          processEscapes: true
+        },
+        'HTML-CSS': { preferredFont: "TeX", availableFonts: ["TeX"] }
+      });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+</head>
+<body>
+    <div id="game-container">
+        
+        <div id="start-screen" class="screen active">
+            <h1>THỬ THÁCH TOÁN HỌC - LỚP 12</h1>
+            <p>Thời gian: 30 phút | Tổng điểm: 10.0</p>
+            <label for="player-name">Nhập tên của bạn để bắt đầu:</label>
+            <input type="text" id="player-name" placeholder="Tên người chơi...">
+            <button id="start-button">BẮT ĐẦU</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="header-bar">
+                <span id="question-counter">Câu 1/15</span>
+                <div class="timer" id="timer">30:00</div>
+            </div>
+            <div id="question-area">
+                <p id="question-text">Nội dung câu hỏi...</p>
+                <div id="options-container" class="options-container">
+                    </div>
+                <div id="tf-container" class="tf-container">
+                    </div>
+            </div>
+            
+            <div class="feedback" id="feedback"></div>
+
+            <div class="navigation-bar">
+                <button id="prev-button" disabled>« Câu Trước</button>
+                <button id="next-button" disabled>Câu Tiếp theo »</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <h2>HOÀN THÀNH THỬ THÁCH! 🎉</h2>
+            <div id="final-score">
+                <p>Xin chúc mừng, <span id="final-player-name"></span>!</p>
+                <p>Tổng điểm của bạn: <span id="score-display">0.0</span> / 10.0</p>
+            </div>
+            <div id="leaderboard">
+                <h3>Bảng Xếp Hạng</h3>
+                <div id="leaderboard-content">
+                    </div>
+            </div>
+            <button id="restart-button" onclick="location.reload()">Chơi Lại</button>
+        </div>
+
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
